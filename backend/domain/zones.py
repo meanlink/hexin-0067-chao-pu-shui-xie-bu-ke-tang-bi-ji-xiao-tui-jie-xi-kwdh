@@ -18,7 +18,3 @@ def inventory(conn,code):
         "AND state IN ('queued','waiting','retry','ready')",(code,),
     ).fetchone()
     return row
-
-
-def history(conn):
-    return conn.execute("SELECT * FROM fade_examples ORDER BY code").fetchall()
